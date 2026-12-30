@@ -1,0 +1,80 @@
+services:
+  broker:
+    build:
+      context: .
+      args: { SERVICE: broker, PAQUET: broker }
+    ports: ["61616:61616"]
+    volumes: ["broker-data:/app/data"]
+    restart: on-failure
+  client-service:
+    build:
+      context: .
+      args: { SERVICE: client-service, PAQUET: client }
+    ports: ["8081:8081"]
+    volumes: ["client-data:/app/data"]
+    restart: on-failure
+  place-service:
+    build:
+      context: .
+      args: { SERVICE: place-service, PAQUET: place }
+    ports: ["8083:8083"]
+    volumes: ["place-data:/app/data"]
+    restart: on-failure
+  paiement-service:
+    build:
+      context: .
+      args: { SERVICE: paiement-service, PAQUET: paiement }
+    ports: ["8085:8085"]
+    volumes: ["paiement-data:/app/data"]
+    restart: on-failure
+    environment:
+      HOTE: "0.0.0.0"
+  facturation-service:
+    build:
+      context: .
+      args: { SERVICE: facturation-service, PAQUET: facturation }
+    ports: ["8086:8086"]
+    volumes: ["facturation-data:/app/data"]
+    restart: on-failure
+    environment:
+      HOTE: "0.0.0.0"
+  evenement-service:
+    build:
+      context: .
+      args: { SERVICE: evenement-service, PAQUET: evenement }
+    ports: ["8082:8082"]
+    volumes: ["evenement-data:/app/data"]
+    restart: on-failure
+    environment:
+      PLACE_URL: "http://place-service:8083"
+  reservation-service:
+    build:
+      context: .
+      args: { SERVICE: reservation-service, PAQUET: reservation }
+    ports: ["8084:8084"]
+    volumes: ["reservation-data:/app/data"]
+    restart: on-failure
+    environment:
+      EVENEMENT_URL: "http://evenement-service:8082"
+      PLACE_URL: "http://place-service:8083"
+      PAIEMENT_WSDL: "http://paiement-service:8085/paiement?wsdl"
+      FACTURATION_WSDL: "http://facturation-service:8086/facturation?wsdl"
+      BROKER_URL: "tcp://broker:61616"
+  notification-service:
+    build:
+      context: .
+      args: { SERVICE: notification-service, PAQUET: notification }
+    ports: ["8087:8087"]
+    volumes: ["notification-data:/app/data"]
+    restart: on-failure
+    environment:
+      BROKER_URL: "failover:(tcp://broker:61616)"
+volumes:
+  broker-data:
+  client-data:
+  place-data:
+  paiement-data:
+  facturation-data:
+  evenement-data:
+  reservation-data:
+  notification-data:

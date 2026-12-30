@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>tn.billetterie</groupId><artifactId>billetterie</artifactId><version>1.0</version></parent>
+  <artifactId>notification-service</artifactId>
+  <dependencies>
+    <dependency><groupId>tn.billetterie</groupId><artifactId>commun</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-client</artifactId><version>6.1.3</version></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId></plugin>
+    </plugins>
+  </build>
+</project>
